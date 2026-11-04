@@ -79,6 +79,7 @@ python -m PyInstaller --noconfirm --windowed --name 划词翻译 --exclude-modul
 
 | 日期 | 变更 |
 |---|---|
+| 2026-11-05 | 发布 GitHub Release v1.0.1（新图标）：https://github.com/caopu1212/myTranslate/releases/tag/v1.0.1 ，附件 `myTranslate-win64.zip`（111,182,456 字节，用 Python zipfile 打包以保证中文文件名为 UTF-8；PowerShell 5.1 的 Compress-Archive 会乱码）。同时强制推送了本地清理过的历史（去掉 Claude 共同作者署名；10/12 那次强推实际没成功，GitHub 上一直是旧历史），`v1.0.0` 标签移到干净的对应提交 a4e0feb |
 | 2026-11-04 | exe 图标：新增 `make_icon.py`（Pillow，和托盘图标同款：蓝色 #1f6feb 圆角底 + 白色「译」，微软雅黑粗体）生成 `icon.ico`；`划词翻译.spec` 的 EXE 加 `icon='icon.ico'`，已重新打包并启动。桌面快捷方式 IconLocation 直接指向 `icon.ico`（Explorer 会按 exe 路径缓存旧图标，只换 exe 图标桌面不变）。今后打包用 `python -m PyInstaller --noconfirm 划词翻译.spec`，第 4 节那条旧命令行不带图标 |
 | 2026-10-12 | 发布 GitHub Release v1.0.0：https://github.com/caopu1212/myTranslate/releases/tag/v1.0.0 ，附件 `myTranslate-win64.zip`（106.5MB，exe 开箱即用）。流程：本机用 winget 装 gh 2.102.0，`gh auth login --web` 由用户在浏览器授权；zip 超过仓库单文件 100MB 上限，只能走 Release。**踩坑**：GitHub 会把附件名里的非 ASCII 字符直接丢掉（「划词翻译-win64.zip」变成「-win64.zip」），所以附件必须用 ASCII 文件名；已删除错误命名的附件，下载链接实测 200 且大小一致。仓库为 PUBLIC，Release 说明里已提示 exe 未签名可能被拦截/误报。以后发新版：重新打包 → 复制成 ASCII 名 zip → `gh release create vX.Y.Z <zip> --notes-file ...` |
 | 2026-10-12 | 新增 `README.md`（功能、快速开始[源码/打包]、配置表、本地模型用法、费用、已知限制、项目结构）并推送 |
