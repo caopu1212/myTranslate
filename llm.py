@@ -296,8 +296,14 @@ def stream_translate(cfg: dict, text: str, usage_out: dict | None = None, mode: 
     )
     if is_deepseek(cfg):  # 只有 DeepSeek 确认支持；其他服务（如 o1 系列）可能不认 max_tokens
         kwargs["max_tokens"] = {"translate": 8192, "learn": 4096, "summary": 2048}[mode]
-    # Qwen3 等本地模型默认先"思考"再回答，翻译白白慢十几倍（实测 2.6s → 0.2s）；通过模板参数关掉
-    extra = {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}} if is_local(cfg) and cfg["disable_thinking"] else {}
+    # 思考型模型会先在内部"想"一大段再回答，思考内容也占 max_tokens 额度：翻译白白变慢，
+    # 额度被思考吃光时还会被截断（总结撞 2048 上限就是这样）。实测 deepseek-flash 关思考后 3.0s/722 token → 0.9s/149 token。
+    extra = {}
+    if cfg["disable_thinking"] and "reasoner" not in cfg["model"]:  # 用户专门选了 reasoner 就是要思考，不去关
+        if is_deepseek(cfg):
+            extra = {"extra_body": {"thinking": {"type": "disabled"}}}
+        elif is_local(cfg):  # Qwen3 等本地模型，通过聊天模板参数关闭（实测 2.6s → 0.2s）
+            extra = {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
     usage_opt = {"stream_options": {"include_usage": True}}
     stream = None
     # 个别服务器不认 extra_body / stream_options：逐级去掉重试（代价：拿不到 token 用量）

@@ -91,7 +91,7 @@ def main():
                     return  # 已有新的触发，放弃旧请求
                 bridge.chunk.emit(gen, piece)
             if usage.get("finish_reason") == "length":
-                notes.append("译文达到输出上限被截断，请分段翻译")
+                notes.append("输出达到长度上限被截断" + ("，请分段翻译" if mode == "translate" else "，可在设置里关闭思考模式"))
             if usage:
                 tokens, cost = record_usage(run_cfg, usage)
                 notes.append(f"≈¥{cost:.4f}" if cost is not None else f"{tokens} token")

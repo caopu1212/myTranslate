@@ -96,7 +96,7 @@ class SettingsDialog(QDialog):
         self.fallback = self._combo(LANGUAGES, cfg["fallback_lang"])
         form.addRow("原文已是目标语言时，翻译成", self.fallback)
 
-        self.no_think = QCheckBox("本地模型：关闭思考模式（Qwen3 等，翻译更快）")
+        self.no_think = QCheckBox("关闭思考模式（DeepSeek 新模型 / 本地 Qwen3 等，更快更省，避免输出被思考占满）")
         self.no_think.setChecked(bool(cfg["disable_thinking"]))
         form.addRow("", self.no_think)
 
